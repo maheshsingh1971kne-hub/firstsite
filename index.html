@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nitin Rajput | Portfolio</title>
+
+<!-- Next Button  -->
+<div>
+  <a href="second.HTML" class="next-btn">Next Page ➜</a>
+</div>
+
+<style>
+/* Next Button */
+.next-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 25px;
+  background: #0f0;
+  color: #000;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+
+  /* Positioning at left corner */
+  position: fixed;
+  right: 20px;   /* left side se gap */
+  bottom: 20px; /* neeche corner me show hoga */
+  z-index: 999; /* sabse upar dikhane ke liye */
+}
+
+.next-btn:hover {
+  background: #05ff05;
+  box-shadow: 0 0 15px #0f0;
+}
+</style>
+
+
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+
+
+    /* Background Gradient Animation */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #0b5daa, #000000, #7a2503ec,#3027a8ec, #000000);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .card {
+      width: 380px;
+      min-height: 200px;
+      border: 2px solid #0e6902;
+      border-radius: 12px;
+      color: #15d863;
+      padding: 20px;
+      box-shadow: 0 0 20px #00ff66, inset 0 0 10px #00ff66;
+      background: rgba(0, 0, 0, 0.85);
+      position: absolute;
+      opacity: 0;
+      transform: scale(0.5);
+    }
+
+    .show {
+      opacity: 1;
+      transform: scale(1);
+      transition: all 1s ease;
+    }
+
+    .typed-text {
+      font-size: 20px;
+      line-height: 1.5em;
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background: #00ff66;
+      margin-left: 2px;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Entry Animations */
+    .from-left { left: -500px; top: 20%; }
+    .from-left.show { left: 50px; }
+
+    .from-bottom { bottom: -500px; left: 50%; transform: translateX(-50%) scale(0.5); }
+    .from-bottom.show { bottom: 50px; transform: translateX(-50%) scale(1); }
+
+    .from-right { right: -500px; top: 38%; transform: translateY(-50%) scale(0.5); }
+    .from-right.show { right: 40px; transform: translateY(-50%) scale(1); }
+
+    /* 🔗 Hacker Style Button */
+    .link-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 16px;
+      border: 2px solid #421bd1;
+      border-radius: 6px;
+      color: #00ff66;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .link-btn:hover {
+      background: #00ff66;
+      color: black;
+      box-shadow: 0 0 15px #00ff66;
+    }
+  </style>
+</head>
+<body>
+  
+ 
+  <!-- Card 1 -->
+  <div class="card from-left" id="card1">
+    <div class="typed-text" id="typed1"></div><span class="cursor"></span>
+    <br>
+    <a href="https://www.instagram.com/_nitin__rajput._/" target="_blank" class="link-btn">Vist Instagram!</a>
+     <div class="typed-text" id="typed1"></div><span class="cursor"></span>
+    <br>
+    <a href="https://github.com/maheshsingh1971kne-hub" target="_blank" class="link-btn">Vist Github!</a>
+  
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card from-bottom" id="card2">
+    <div class="typed-text" id="typed2"></div><span class="cursor"></span>
+    <br>
+    <a href="https://github.com/maheshsingh1971kne-hub" target="_blank" class="link-btn">Visit GitHub</a>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card from-right" id="card3">
+    <div class="typed-text" id="typed3"></div><span class="cursor"></span>
+    <br>
+    <a href="https://paruluniversity.ac.in" target="_blank" class="link-btn">University Site</a>
+  </div>
+
+  <script>
+    function typeWriter(cardId, textId, text, delay) {
+      const card = document.getElementById(cardId);
+      const typedText = document.getElementById(textId);
+      let index = 0;
+
+      setTimeout(() => {
+        card.classList.add("show");
+        setTimeout(() => {
+          const typingInterval = setInterval(() => {
+            typedText.textContent += text[index];
+            index++;
+            if (index === text.length) clearInterval(typingInterval);
+          }, 40);
+        }, 500);
+      }, delay);
+    }
+
+    // Different hacker texts for each card
+    typeWriter("card1", "typed1", "Welcome To Site!\n Contact Me...!", 500);
+    typeWriter("card2", "typed2", "Hello Guys!\nMyself Nitin Rajput Welcome To Site..", 3400);
+    typeWriter("card3", "typed3", "Parul University\n", 5700);
+  </script>
+</body>
+</html>
